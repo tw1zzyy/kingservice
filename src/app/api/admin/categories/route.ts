@@ -1,0 +1,5 @@
+import { NextResponse } from 'next/server';
+import { prisma } from '@/lib/prisma';
+import { requireAdmin } from '@/lib/admin';
+export async function GET() { if (!await requireAdmin()) return NextResponse.json({error:'Nepovolený přístup.'},{status:403}); return NextResponse.json(await prisma.category.findMany({orderBy:{name:'asc'}})); }
+export async function POST(request:Request) { const admin=await requireAdmin(); if(!admin)return NextResponse.json({error:'Nepovolený přístup.'},{status:403}); try { const b=await request.json(); const name=String(b.name||'').trim(); const slug=String(b.slug||name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')); if(!name||!slug)return NextResponse.json({error:'Vyplňte název kategorie.'},{status:400}); const c=await prisma.category.create({data:{name,slug}}); await prisma.auditLog.create({data:{userId:admin.id,action:'CATEGORY_CREATED',entity:'Category',entityId:c.id}}); return NextResponse.json(c,{status:201}); } catch{return NextResponse.json({error:'Kategorie již existuje nebo jsou data neplatná.'},{status:400});} }

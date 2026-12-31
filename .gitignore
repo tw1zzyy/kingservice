@@ -1,0 +1,61 @@
+
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Production
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Prisma
+prisma/*.db
+prisma/*.db-journal
+
+# Local files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+
+# IDE
+.idea/
+
+# Tests and coverage
+coverage/
+
+# Temporary files
+tmp/
+temp/
+
+# Deployment
+.vercel/
+
+# Project-specific migration archives and previews
+prisma/migrations_backup_*/
+prisma/migrations_legacy_*/
+prisma/baseline-preview.sql
+
+# Local project archives and database inspection
+project.zip
+db-introspection.txt
